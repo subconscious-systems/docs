@@ -41,6 +41,10 @@ npm install @anthropic-ai/sdk
 
 Set your API key and base URL, then create a chat completion:
 
+<Tip>
+The examples use `subconscious/glm-5.3-marathon`, which has a 5M+ token context window. Swap in any [model](/models/overview), such as `subconscious/deepseek-v4.1-flash` or `subconscious/inkling-2-small-marathon`. See [Base vs. Marathon](/models/base-vs-marathon) to choose a variant.
+</Tip>
+
 <CodeGroup>
 
 ```python Python (OpenAI)
@@ -352,6 +356,12 @@ See [Streaming](/features/streaming) for more details.
 ## Next Steps
 
 <CardGroup cols={2}>
+  <Card title="Models" icon="microchip" href="/models/overview">
+    DeepSeek V4.1 Flash 1017, Inkling 2 Small, and GLM-5.3
+  </Card>
+  <Card title="Base vs. Marathon" icon="person-running" href="/models/base-vs-marathon">
+    Choose the right variant for your agent
+  </Card>
   <Card title="Streaming" icon="wave-pulse" href="/features/streaming">
     Real-time token-by-token output
   </Card>

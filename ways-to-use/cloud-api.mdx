@@ -4,7 +4,7 @@ description: "The standard Subconscious inference endpoint"
 icon: "cloud"
 ---
 
-The Subconscious Cloud API is the fastest way to access our inference infrastructure. All requests go through `api.subconscious.dev`, our managed gateway that handles authentication, rate limiting, and routing.
+The Subconscious Cloud API is the fastest way to access our inference infrastructure. All requests go through `api.subconscious.dev`, our managed gateway that handles authentication, rate limiting, and routing. Every request has [Zero Data Retention](/ways-to-use/privacy).
 
 ## How It Works
 
@@ -48,7 +48,7 @@ client = Anthropic(
 
 ## Billing
 
-Usage is billed per token. See [Pricing](https://www.subconscious.dev/pricing) for current rates.
+Usage is billed per token, with no commitment. See [Models](/models/overview) for per-token rates and [Base vs. Marathon](/models/base-vs-marathon) for how each variant is billed. Teams running agents all day can switch to a [Team Token Plan](https://www.subconscious.dev/pricing) for 5x the usage at a flat monthly price.
 
 - Credits are added from your dashboard
 - Usage is deducted automatically per request

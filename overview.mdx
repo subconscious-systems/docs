@@ -1,10 +1,15 @@
 ---
-title: "Subconscious"
+title: "Inference for Long-Running Agents"
 sidebarTitle: "Overview"
+description: "The inference provider designed for 200k+ token sessions"
 icon: "house"
 ---
 
-Subconscious is an AI lab that makes language models dramatically more capable with our inference runtime TIMRUN and complementary post-trained TIM family of models. Our API is compatible with both the OpenAI Completions and Anthropic Messages APIs, so you can get started with our API with three lines of code with the SDK you already use.
+Subconscious is the inference provider designed for 200k+ token sessions. Run smarter, faster, and cheaper agents for coding and cybersecurity, with the same open models and frameworks you already use.
+
+On long tasks, compared with standard inference providers, agents on Subconscious get **10% higher accuracy**, **2x faster task completion**, **50%+ lower cost**, and **5M+ tokens of effective context**.
+
+Our API is compatible with the OpenAI Chat Completions and Anthropic Messages APIs, so you can get started in three lines of code with the SDK you already use.
 
 ## Quick Look
 
@@ -100,18 +105,44 @@ curl https://api.subconscious.dev/v1/messages \
 
 </CodeGroup>
 
-To try this yourself, grab an API key on our [platform](https://subconscious.dev).
+To try this yourself, grab an API key on our [platform](https://platform.subconscious.dev).
+
+<Info>
+**Zero Data Retention.** Your inputs and outputs are never stored, logged, accessed by personnel, or used for training. See [Privacy and security](/ways-to-use/privacy).
+</Info>
+
+## How it works
+
+We treat agents as the primary workload. Where standard inference relies on periodic compaction, Subconscious compresses at runtime:
+
+- **Runtime context compression.** As an agent's context fills, we compress less relevant steps at runtime.
+- **Hyper-efficient caching.** We reuse the prefix and the suffix to avoid costly reprocessing. See [Subconscious Cache](/features/subconscious-cache).
+- **ASpec speculative decoding.** Our adversarial speculative decoding generates tokens faster and improves accuracy on long-horizon traces.
 
 
 ## Available Models
 
-See [Pricing](https://www.subconscious.dev/pricing) for the full list of available models and current per-token rates.
+Powerful open-weight models, each served in two variants: **Base**, with a 1M token context window at a discounted price, and **Marathon**, with a 5M+ token context window that never needs compaction.
+
+| Model | Base | Marathon |
+|---|---|---|
+| DeepSeek V4.1 Flash 1017 | `subconscious/deepseek-v4.1-flash` | `subconscious/deepseek-v4.1-flash-marathon` |
+| Inkling 2 Small | `subconscious/inkling-2-small` | `subconscious/inkling-2-small-marathon` |
+| GLM-5.3 | `subconscious/glm-5.3` | `subconscious/glm-5.3-marathon` |
+
+See [Models](/models/overview) for capabilities and per-token rates, and [Base vs. Marathon](/models/base-vs-marathon) to choose a variant.
 
 ## Get started
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="rocket" href="/quickstart">
     Make your first API call in under 5 minutes
+  </Card>
+  <Card title="Models" icon="microchip" href="/models/overview">
+    DeepSeek V4.1 Flash 1017, Inkling 2 Small, and GLM-5.3
+  </Card>
+  <Card title="Base vs. Marathon" icon="person-running" href="/models/base-vs-marathon">
+    Choose the right variant for your agent
   </Card>
   <Card title="API Reference" icon="book" href="/api-reference/chat-completions">
     Full endpoint documentation

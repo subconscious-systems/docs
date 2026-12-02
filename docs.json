@@ -40,6 +40,13 @@
             ]
           },
           {
+            "group": "Models",
+            "pages": [
+              "models/overview",
+              "models/base-vs-marathon"
+            ]
+          },
+          {
             "group": "Features",
             "pages": [
               "features/streaming",

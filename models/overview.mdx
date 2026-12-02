@@ -1,0 +1,62 @@
+---
+title: "Models"
+description: "Powerful open-weight models, on inference designed for agents"
+icon: "microchip"
+---
+
+Subconscious serves three open-weight models on our serverless API: **DeepSeek V4.1 Flash 1017**, **Inkling 2 Small**, and **GLM-5.3**. Each model comes in two variants. Both are optimized for long context and heavy cache use. The Marathon variant extends the context window to 5M+ tokens for the most demanding tasks.
+
+| Model | Variant | Model ID | Context | Input |
+|---|---|---|---|---|
+| **DeepSeek V4.1 Flash 1017** | Base | `subconscious/deepseek-v4.1-flash` | 1M | Text, image |
+| | Marathon | `subconscious/deepseek-v4.1-flash-marathon` | 5M+ | Text, image |
+| **Inkling 2 Small** | Base | `subconscious/inkling-2-small` | 1M | Text, image |
+| | Marathon | `subconscious/inkling-2-small-marathon` | 5M+ | Text, image |
+| **GLM-5.3** | Base | `subconscious/glm-5.3` | 1M | Text |
+| | Marathon | `subconscious/glm-5.3-marathon` | 5M+ | Text |
+
+Every model is available on the Chat Completions, Messages, and Responses endpoints. Pass the model ID as `model`.
+
+<Card title="Base vs. Marathon" icon="person-running" href="/models/base-vs-marathon">
+  Base is a discounted drop-in for the harnesses you already use. Marathon gives your agent 5M+ tokens of context, and you only pay for the tokens left after compression.
+</Card>
+
+## Pricing
+
+USD per 1M tokens. Over 95% of input is cached on agentic coding workloads.
+
+| Model | Input | Cached input | Output |
+|---|---|---|---|
+| DeepSeek V4.1 Flash 1017 | $0.27 | $0.0063 | $1.08 |
+| DeepSeek V4.1 Flash 1017 Marathon | $0.30 | $0.007 | $1.20 |
+| Inkling 2 Small | $0.27 | $0.03 | $0.90 |
+| Inkling 2 Small Marathon | $0.30 | $0.03 | $1.00 |
+| GLM-5.3 | $1.26 | $0.23 | $3.96 |
+| GLM-5.3 Marathon | $1.40 | $0.26 | $4.40 |
+
+See [Pricing](https://www.subconscious.dev/pricing) for current rates, volume discounts, and Team Token Plans. Your organization's rates are also available from [List models with pricing](/api-reference/platform-models).
+
+## DeepSeek V4.1 Flash 1017
+
+Multimodal, and built for high-throughput agentic work. DeepSeek V4.1 Flash 1017 has the lowest per-token rates in our lineup.
+
+- **Base** (`subconscious/deepseek-v4.1-flash`): multimodal, a drop-in for existing agents
+- **Marathon** (`subconscious/deepseek-v4.1-flash-marathon`): multimodal for the longest runs
+
+## Inkling 2 Small
+
+A 594B-parameter open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), trained in the US. It's strong at agentic coding, vision, knowledge work, and reasoning.
+
+- **Base** (`subconscious/inkling-2-small`): fast multimodal, a drop-in for existing agents
+- **Marathon** (`subconscious/inkling-2-small-marathon`): fast multimodal for the longest runs
+
+## GLM-5.3
+
+Frontier coding for agents. GLM-5.3 drops into existing coding agents and gateways. GLM-5.3 Marathon is our default model for long-running coding work.
+
+- **Base** (`subconscious/glm-5.3`): frontier coding, a drop-in for existing agents
+- **Marathon** (`subconscious/glm-5.3-marathon`): frontier coding for the longest runs
+
+## More models
+
+Models are added, upgraded, and deprecated over time. Use [Model discovery](/features/model-discovery) to list the models available to your organization. To serve a different open model, or your own fine-tune, see [Dedicated Endpoints](/ways-to-use/dedicated).
