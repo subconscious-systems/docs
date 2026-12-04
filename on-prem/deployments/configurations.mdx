@@ -4,7 +4,7 @@ description: "Where OrangeLine GPUs run relative to a BYOC API Gateway"
 icon: "sliders"
 ---
 
-This page is for the **full inference system**. The API Gateway always runs in your AWS, GCP, or Azure account via Ryvn. The remaining choice is where OrangeLine GPUs run, and how you watch and update the stack.
+This page is for the **full inference system**. The API Gateway always runs in your AWS, GCP, or Azure account. The remaining choice is where OrangeLine GPUs run, and how you watch and update the stack.
 
 For OrangeLine-only, there is no gateway placement to configure: pull a new image tag when you want an update. See [Methods](/on-prem/deployments/methods).
 
@@ -38,19 +38,15 @@ Map gateway availability, request rate, latency, error rate, and route health in
 
 Keep prompts, completions, secrets, and API keys out of shared logs. Define retention, redaction, and what you are willing to share for support before production.
 
-Ryvn shows installation status and logs for the gateway environment. You do not have to send production inference data to Ryvn. See [Ryvn](/on-prem/ryvn/overview).
-
 ## Upgrades
 
-### Gateway (Ryvn)
+### Gateway
 
 1. Subconscious publishes a gateway release.
 2. You review release notes and evidence.
-3. Ryvn applies the update according to approvals, maintenance windows, and release channels.
+3. Your FDE coordinates the update with your team, and you approve it through your change-management process.
 4. Health checks gate the rollout. Rollback is a first-class operation.
-
-Do not maintain a parallel Helm process for the gateway.
 
 ### OrangeLine
 
-On same-cloud GPUs that Ryvn also deploys, follow the same approval flow. On other GPU hosts, pull a new OrangeLine image tag and roll the workers, then confirm gateway routes still succeed.
+Pull a new OrangeLine image tag and roll the workers, then confirm gateway routes still succeed.

@@ -150,12 +150,6 @@
             "pages": [
               "on-prem/inference-runtime/overview"
             ]
-          },
-          {
-            "group": "Ryvn",
-            "pages": [
-              "on-prem/ryvn/overview"
-            ]
           }
         ]
       }
@@ -246,11 +240,11 @@
     },
     {
       "source": "/on-prem/deployment-models/distribution-platform",
-      "destination": "/on-prem/ryvn/overview"
+      "destination": "/on-prem/deployments/methods"
     },
     {
       "source": "/on-prem/distribution-platform/overview",
-      "destination": "/on-prem/ryvn/overview"
+      "destination": "/on-prem/deployments/methods"
     },
     {
       "source": "/on-prem/deployment-models/configurations",
@@ -262,7 +256,7 @@
     },
     {
       "source": "/on-prem/deployments/distribution-platform",
-      "destination": "/on-prem/ryvn/overview"
+      "destination": "/on-prem/deployments/methods"
     },
     {
       "source": "/on-prem/deployments/gateway-setup",
@@ -306,7 +300,7 @@
     },
     {
       "source": "/on-prem/distribution-platform/setup",
-      "destination": "/on-prem/ryvn/overview"
+      "destination": "/on-prem/deployments/methods"
     },
     {
       "source": "/offerings/usage",

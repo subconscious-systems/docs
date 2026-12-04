@@ -46,19 +46,19 @@ Kickoff aligns the people, communication channels, and success criteria before d
 - **Purpose**: Choose the mode and the GPU home.
 - **Topics to define**:
   - Full inference system vs OrangeLine only.
-  - For the full system: AWS, GCP, or Azure as the gateway account; Ryvn environment, approvals, and maintenance windows.
+  - For the full system: AWS, GCP, or Azure as the gateway account, and how gateway updates are approved.
   - OrangeLine GPU location: same cloud, NeoCloud, inference platform, local cluster, or bare metal.
   - Endpoint strategy, DNS, TLS, and network path to workers.
   - Observability, logging, alerting, and support access expectations.
 
-See [Methods](/on-prem/deployments/methods) and [Ryvn](/on-prem/ryvn/overview).
+See [Methods](/on-prem/deployments/methods).
 
 ## 3. Deploy
 
 - **Ceremony**: 30-60 min meeting plus async follow-up.
-- **Full inference system**: Ryvn deploys the API Gateway. OrangeLine is stood up on the chosen GPUs and attached as model routes.
+- **Full inference system**: Subconscious deploys the API Gateway with your team. OrangeLine is stood up on the chosen GPUs and attached as model routes.
 - **OrangeLine only**: pull the image with the credentials we issue and run it on your GPUs.
-- **Customer responsibilities**: provision or approve GPU and (for the full system) cloud-account access; approve the Ryvn Agent install when using the gateway.
+- **Customer responsibilities**: provision or approve GPU and (for the full system) cloud-account access.
 - **Subconscious responsibilities**: guide the install, validate health, and prepare admins for setup.
 
 See [Configurations](/on-prem/deployments/configurations).
