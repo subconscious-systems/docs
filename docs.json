@@ -64,7 +64,6 @@
             "pages": [
               "ways-to-use/cloud-api",
               "ways-to-use/dedicated",
-              "ways-to-use/on-prem",
               "ways-to-use/privacy"
             ]
           },
@@ -101,54 +100,6 @@
             "group": "Usage",
             "pages": [
               "api-reference/usage"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "On-Prem",
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "on-prem/overview",
-              "on-prem/how-it-works",
-              "on-prem/faq"
-            ]
-          },
-          {
-            "group": "Integration journey",
-            "pages": [
-              "on-prem/integration-journey/overview",
-              "on-prem/integration-journey/evaluation",
-              "on-prem/integration-journey/onboarding",
-              "on-prem/integration-journey/customer-success"
-            ]
-          },
-          {
-            "group": "Trust center",
-            "pages": [
-              "on-prem/trust-center/compliance"
-            ]
-          },
-          {
-            "group": "Deployments",
-            "pages": [
-              "on-prem/deployments/methods",
-              "on-prem/deployments/configurations"
-            ]
-          },
-          {
-            "group": "API Gateway",
-            "pages": [
-              "on-prem/api-gateway/overview",
-              "on-prem/api-gateway/setup"
-            ]
-          },
-          {
-            "group": "OrangeLine",
-            "pages": [
-              "on-prem/inference-runtime/overview"
             ]
           }
         ]
@@ -227,80 +178,20 @@
       "destination": "/ways-to-use/dedicated"
     },
     {
+      "source": "/ways-to-use/on-prem",
+      "destination": "/ways-to-use/dedicated"
+    },
+    {
       "source": "/offerings/on-prem",
-      "destination": "/ways-to-use/on-prem"
+      "destination": "/ways-to-use/dedicated"
     },
     {
       "source": "/enterprise/on-prem",
-      "destination": "/ways-to-use/on-prem"
+      "destination": "/ways-to-use/dedicated"
     },
     {
-      "source": "/on-prem/deployment-models/methods",
-      "destination": "/on-prem/deployments/methods"
-    },
-    {
-      "source": "/on-prem/deployment-models/distribution-platform",
-      "destination": "/on-prem/deployments/methods"
-    },
-    {
-      "source": "/on-prem/distribution-platform/overview",
-      "destination": "/on-prem/deployments/methods"
-    },
-    {
-      "source": "/on-prem/deployment-models/configurations",
-      "destination": "/on-prem/deployments/configurations"
-    },
-    {
-      "source": "/on-prem/deployment-models/gateway-setup",
-      "destination": "/on-prem/api-gateway/setup"
-    },
-    {
-      "source": "/on-prem/deployments/distribution-platform",
-      "destination": "/on-prem/deployments/methods"
-    },
-    {
-      "source": "/on-prem/deployments/gateway-setup",
-      "destination": "/on-prem/api-gateway/setup"
-    },
-    {
-      "source": "/on-prem/customer-journey/overview",
-      "destination": "/on-prem/integration-journey/overview"
-    },
-    {
-      "source": "/on-prem/customer-journey/evaluation",
-      "destination": "/on-prem/integration-journey/evaluation"
-    },
-    {
-      "source": "/on-prem/customer-journey/onboarding",
-      "destination": "/on-prem/integration-journey/onboarding"
-    },
-    {
-      "source": "/on-prem/customer-journey/customer-success",
-      "destination": "/on-prem/integration-journey/customer-success"
-    },
-    {
-      "source": "/on-prem/api-gateway/user-management",
-      "destination": "/on-prem/api-gateway/setup"
-    },
-    {
-      "source": "/on-prem/api-gateway/usage-metering",
-      "destination": "/on-prem/api-gateway/setup"
-    },
-    {
-      "source": "/on-prem/api-gateway/logging",
-      "destination": "/on-prem/api-gateway/setup"
-    },
-    {
-      "source": "/on-prem/api-gateway/monitoring",
-      "destination": "/on-prem/api-gateway/setup"
-    },
-    {
-      "source": "/on-prem/inference-runtime/setup",
-      "destination": "/on-prem/inference-runtime/overview"
-    },
-    {
-      "source": "/on-prem/distribution-platform/setup",
-      "destination": "/on-prem/deployments/methods"
+      "source": "/on-prem/:slug*",
+      "destination": "/ways-to-use/dedicated"
     },
     {
       "source": "/offerings/usage",
