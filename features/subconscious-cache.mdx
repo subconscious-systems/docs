@@ -134,15 +134,11 @@ export ANTHROPIC_CUSTOM_HEADERS="x-subconscious-auto-compaction: off"
 
 ## Long sessions with images
 
-Every image in the message list is sent again on every turn, so a long screenshot session grows quickly. The API limits the image data it forwards to the model, in every mode:
+Your client sends every image in the message list again on every turn, so a long screenshot session grows with each step.
 
-- Up to 32 MiB of images, every image is sent as is.
-- Above 32 MiB, the API replaces the oldest image with the text `image`, one image per request, until the total is back under 32 MiB.
-- A request with more than 48 MiB of images drops straight back under 32 MiB.
+The API accepts a request body of up to 48 MiB (50,331,648 bytes). It answers a larger request with HTTP `413` and the error `request_too_large`. The Messages endpoints return it as the error type. The Chat Completions and Responses endpoints return it as the error code. The limit applies with auto compaction on or off, because it counts the body your client sends.
 
-The rest of the message list stays as you sent it. Because each request removes at most one image, the subconscious cache still reuses the rest of the conversation. A request that passes 48 MiB loses most of its cache hit.
-
-The API rejects a request body over 60 MiB with a `413` error. The API trims what it forwards, but your client still uploads the whole history. For sessions longer than that, trim the history in your client, as the examples below do.
+The API never trims the message list for you. It does not remove images or change message content to fit the limit. To stay under the limit and keep subconscious cache hits, trim the history in your client. [A window of tool steps](#example-a-window-of-tool-steps) drops the oldest steps by count, and [Trim by size instead of count](#trim-by-size-instead-of-count) drops them by size.
 
 ## Example: a window of tool steps
 
@@ -267,7 +263,7 @@ Removing a whole step also removes its images in one span, even when the step ho
 
 ### Trim by size instead of count
 
-A fixed number of steps can still grow large when steps carry big screenshots. This version keeps every step until the request passes a size budget. Then it drops the oldest step, one per request, so each request still removes one continuous span. Only a request past the hard budget drops several steps at once. The budgets below stay under the API's 32 MiB image limit, so the API never trims for you. Replace `windowed` in the example above with:
+A fixed number of steps can still grow large when steps carry big screenshots. This version keeps every step until the request passes a size budget. Then it drops the oldest step, one per request, so each request still removes one continuous span. Only a request past the hard budget drops several steps at once. The budgets below stay well under the 48 MiB request limit and leave room for tool definitions and other request fields. Replace `windowed` in the example above with:
 
 <CodeGroup>
 
@@ -330,7 +326,7 @@ function windowed(history: ChatCompletionMessageParam[]) {
 
 </CodeGroup>
 
-Keep one `dropped` counter for each conversation. To keep old steps and drop only their images instead, replace each old image with the text `image`, one image per request.
+Keep one `dropped` counter for each conversation.
 
 ## When to Turn Off Auto Compaction
 
