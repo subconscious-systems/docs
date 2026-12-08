@@ -189,6 +189,10 @@
                       }
                     }
                   },
+                  "enable_auto_compaction": {
+                    "type": "boolean",
+                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. With auto compaction off, the API keeps the newest 30 images in the request. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
+                  },
                   "prompt_cache_key": {
                     "type": "string",
                     "maxLength": 256,
@@ -356,6 +360,21 @@
             "description": "Nests a subagent under the conversation that spawned it. See [Subagent correlation](https://subconscious.dev/features/subagent-correlation).",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "x-subconscious-auto-compaction",
+            "in": "header",
+            "required": false,
+            "description": "Turns auto compaction on or off for clients that cannot set body fields. One of `on`, `off`, `true`, `false`. The body field `enable_auto_compaction` wins over this header. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "true",
+                "false"
+              ]
             }
           }
         ]
@@ -643,13 +662,11 @@
                   },
                   "chat_template_kwargs": {
                     "type": "object",
-                    "description": "Subconscious extension. Controls model-specific features such as auto-compaction (Subconscious Cache).",
-                    "properties": {
-                      "enable_auto_compaction": {
-                        "type": "boolean",
-                        "description": "If false, disables automatic context compaction so you can control Subconscious Cache manually."
-                      }
-                    }
+                    "description": "Subconscious extension. Passed to the model's chat template."
+                  },
+                  "enable_auto_compaction": {
+                    "type": "boolean",
+                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. With auto compaction off, the API keeps the newest 30 images in the request. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
                   },
                   "session_id": {
                     "type": "string",
@@ -830,6 +847,21 @@
             "description": "Nests a subagent under the conversation that spawned it. See [Subagent correlation](https://subconscious.dev/features/subagent-correlation).",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "x-subconscious-auto-compaction",
+            "in": "header",
+            "required": false,
+            "description": "Turns auto compaction on or off for clients that cannot set body fields. One of `on`, `off`, `true`, `false`. The body field `enable_auto_compaction` wins over this header. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "on",
+                "off",
+                "true",
+                "false"
+              ]
             }
           }
         ]

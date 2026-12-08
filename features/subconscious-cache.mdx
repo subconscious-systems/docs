@@ -13,7 +13,7 @@ This guide will walk you through how to disable auto compaction, so that you can
 
 ## How It Works
 
-To hit the subconscious cache, the cached tokens and new inputs need to satisfy two criteria:
+To hit the subconscious cache, the cached tokens and new inputs need to satisfy three criteria:
 1. The cached chain can be precisely split into three sections `A, B, C`
 2. Section `B` is pruned.
 3. The new input chain can be precisely split into three sections `A, C, D`, such that `A` and `C` match the prefix `A` and suffix `C` in the cache and `len(C) > threshold`. We usually set `threshold = 8` tokens to avoid matching the suffix of chat templates.
@@ -22,7 +22,7 @@ To hit the subconscious cache, the cached tokens and new inputs need to satisfy 
 
 Subconscious API enables auto-compaction by default. Under the auto-compaction mode, developers can send any message list to the LLM API and the inference system will detect prunable messages. Message pruning in the auto compaction mode will automatically hit the subconscious cache.
 
-If you want to manually hit subconscious by controlling the context by yourself instead of auto-compaction, simply disable auto compaction in the chat kwards. The `chat_template_kwargs` extension is accepted on both the Completions and Messages endpoints.
+If you want to manually hit subconscious by controlling the context by yourself instead of auto-compaction, set `enable_auto_compaction` to `false` at the top level of the request body. The Chat Completions and Messages endpoints accept it.
 
 <CodeGroup>
 
@@ -37,9 +37,7 @@ client = OpenAI(
 response = client.chat.completions.create(
     model="subconscious/glm-5.3-marathon",
     messages=[{"role": "user", "content": "What is 127 * 849 + 3621?"}],
-    extra_body={
-        "chat_template_kwargs": {"enable_auto_compaction": False},
-    },
+    extra_body={"enable_auto_compaction": False},
 )
 
 print(response.choices[0].message.content)
@@ -57,7 +55,7 @@ const response = await client.chat.completions.create({
   model: "subconscious/glm-5.3-marathon",
   messages: [{ role: "user", content: "What is 127 * 849 + 3621?" }],
   // @ts-expect-error Subconscious extension
-  chat_template_kwargs: { enable_auto_compaction: false },
+  enable_auto_compaction: false,
 });
 
 console.log(response.choices[0].message.content);
@@ -75,9 +73,7 @@ message = client.messages.create(
     model="subconscious/glm-5.3-marathon",
     max_tokens=1024,
     messages=[{"role": "user", "content": "What is 127 * 849 + 3621?"}],
-    extra_body={
-        "chat_template_kwargs": {"enable_auto_compaction": False},
-    },
+    extra_body={"enable_auto_compaction": False},
 )
 
 print(message.content[0].text)
@@ -96,7 +92,7 @@ const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "What is 127 * 849 + 3621?" }],
   // @ts-expect-error Subconscious extension
-  chat_template_kwargs: { enable_auto_compaction: false },
+  enable_auto_compaction: false,
 });
 
 console.log(message.content[0].text);
@@ -109,7 +105,7 @@ curl https://api.subconscious.dev/v1/chat/completions \
   -d '{
     "model": "subconscious/glm-5.3-marathon",
     "messages": [{"role": "user", "content": "What is 127 * 849 + 3621?"}],
-    "chat_template_kwargs": {"enable_auto_compaction": false}
+    "enable_auto_compaction": false
   }'
 ```
 
@@ -122,11 +118,25 @@ curl https://api.subconscious.dev/v1/messages \
     "model": "subconscious/glm-5.3-marathon",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "What is 127 * 849 + 3621?"}],
-    "chat_template_kwargs": {"enable_auto_compaction": false}
+    "enable_auto_compaction": false
   }'
 ```
 
 </CodeGroup>
+
+### Clients that cannot set body fields
+
+Some clients, such as Claude Code, can send extra headers but not extra body fields. Send the `x-subconscious-auto-compaction` header with the value `off` instead. If a request sets both, the body field wins.
+
+```bash Claude Code
+export ANTHROPIC_CUSTOM_HEADERS="x-subconscious-auto-compaction: off"
+```
+
+## Images with auto compaction off
+
+Every image in the message list is sent again on every turn, so a long screenshot session grows quickly. With auto compaction off, the API keeps the newest 30 images in each request. It removes the oldest images and keeps the text `image` where each one was. The rest of the message list stays as you sent it. In auto compaction mode, the API sends every image to the model.
+
+Each removed image is a pruned chunk. After a request reaches 30 images, add at most one new image per turn to keep subconscious cache hits. A turn that adds several images removes several old ones, and only the prefix before the first removed image hits the cache.
 
 ## When to Turn Off Auto Compaction
 
