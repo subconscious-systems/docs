@@ -191,7 +191,7 @@
                   },
                   "enable_auto_compaction": {
                     "type": "boolean",
-                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. With auto compaction off, the API keeps the newest 30 images in the request. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
+                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
                   },
                   "prompt_cache_key": {
                     "type": "string",
@@ -666,7 +666,7 @@
                   },
                   "enable_auto_compaction": {
                     "type": "boolean",
-                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. With auto compaction off, the API keeps the newest 30 images in the request. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
+                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
                   },
                   "session_id": {
                     "type": "string",

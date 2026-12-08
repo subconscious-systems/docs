@@ -132,11 +132,17 @@ Some clients, such as Claude Code, can send extra headers but not extra body fie
 export ANTHROPIC_CUSTOM_HEADERS="x-subconscious-auto-compaction: off"
 ```
 
-## Images with auto compaction off
+## Long sessions with images
 
-Every image in the message list is sent again on every turn, so a long screenshot session grows quickly. With auto compaction off, the API keeps the newest 30 images in each request. It removes the oldest images and keeps the text `image` where each one was. The rest of the message list stays as you sent it. In auto compaction mode, the API sends every image to the model.
+Every image in the message list is sent again on every turn, so a long screenshot session grows quickly. The API limits the image data it forwards to the model, in every mode:
 
-Each removed image is a pruned chunk. After a request reaches 30 images, add at most one new image per turn to keep subconscious cache hits. A turn that adds several images removes several old ones, and only the prefix before the first removed image hits the cache.
+- Up to 32 MiB of images, every image is sent as is.
+- Above 32 MiB, the API replaces the oldest image with the text `image`, one image per request, until the total is back under 32 MiB.
+- A request with more than 48 MiB of images drops straight back under 32 MiB.
+
+The rest of the message list stays as you sent it. Because each request removes at most one image, the subconscious cache still reuses the rest of the conversation. A request that passes 48 MiB loses most of its cache hit.
+
+The API rejects a request body over 60 MiB with a `413` error. The API trims what it forwards, but your client still uploads the whole history. For sessions longer than that, trim the history in your client, as the examples below do.
 
 ## Example: a window of tool steps
 
@@ -257,7 +263,74 @@ while (true) {
 
 `tools` and `run_tool` (`runTool` in Node.js) stand for your own tool definitions and the code that runs them.
 
-Removing a whole step also removes its images in one span. Size the window so that a request carries at most 30 images, because past that the API removes the oldest images itself. To keep old steps and drop only their images, replace each old image with the text `image`, one image per request.
+Removing a whole step also removes its images in one span, even when the step holds several images.
+
+### Trim by size instead of count
+
+A fixed number of steps can still grow large when steps carry big screenshots. This version keeps every step until the request passes a size budget. Then it drops the oldest step, one per request, so each request still removes one continuous span. Only a request past the hard budget drops several steps at once. The budgets below stay under the API's 32 MiB image limit, so the API never trims for you. Replace `windowed` in the example above with:
+
+<CodeGroup>
+
+```python Python (OpenAI)
+import json
+
+SOFT_BYTES = 24 * 1024 * 1024  # start dropping steps above this
+HARD_BYTES = 30 * 1024 * 1024  # never send more than this
+
+dropped = 0  # oldest tool steps left out so far, for this conversation
+
+
+def windowed(history):
+    """Drop the oldest tool step once the request passes SOFT_BYTES, one per request."""
+    global dropped
+    steps = tool_steps(history)
+
+    def without_oldest(n):
+        skip = {i for start, end in steps[:n] for i in range(start, end)}
+        return [m for i, m in enumerate(history) if i not in skip]
+
+    messages = without_oldest(dropped)
+    if len(json.dumps(messages)) > SOFT_BYTES and dropped < len(steps) - 1:
+        dropped += 1
+        messages = without_oldest(dropped)
+    while len(json.dumps(messages)) > HARD_BYTES and dropped < len(steps) - 1:
+        dropped += 1
+        messages = without_oldest(dropped)
+    return messages
+```
+
+```typescript Node.js (OpenAI)
+const SOFT_BYTES = 24 * 1024 * 1024; // start dropping steps above this
+const HARD_BYTES = 30 * 1024 * 1024; // never send more than this
+
+let dropped = 0; // oldest tool steps left out so far, for this conversation
+
+// Drop the oldest tool step once the request passes SOFT_BYTES, one per request.
+function windowed(history: ChatCompletionMessageParam[]) {
+  const steps = toolSteps(history);
+  const withoutOldest = (n: number) => {
+    const skip = new Set<number>();
+    for (const [start, end] of steps.slice(0, n)) {
+      for (let i = start; i < end; i++) skip.add(i);
+    }
+    return history.filter((_, i) => !skip.has(i));
+  };
+  const size = (messages: ChatCompletionMessageParam[]) => JSON.stringify(messages).length;
+
+  let messages = withoutOldest(dropped);
+  if (size(messages) > SOFT_BYTES && dropped < steps.length - 1) {
+    messages = withoutOldest(++dropped);
+  }
+  while (size(messages) > HARD_BYTES && dropped < steps.length - 1) {
+    messages = withoutOldest(++dropped);
+  }
+  return messages;
+}
+```
+
+</CodeGroup>
+
+Keep one `dropped` counter for each conversation. To keep old steps and drop only their images instead, replace each old image with the text `image`, one image per request.
 
 ## When to Turn Off Auto Compaction
 
