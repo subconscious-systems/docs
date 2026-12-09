@@ -136,7 +136,7 @@ export ANTHROPIC_CUSTOM_HEADERS="x-subconscious-auto-compaction: off"
 
 Your client sends every image in the message list again on every turn, so a long screenshot session grows with each step.
 
-The API accepts a request body of up to 48 MiB (50,331,648 bytes). It answers a larger request with HTTP `413` and the error `request_too_large`. The Messages endpoints return it as the error type. The Chat Completions and Responses endpoints return it as the error code. The limit applies with auto compaction on or off, because it counts the body your client sends.
+The API accepts a request body of up to 16 MiB (16,777,216 bytes). It answers a larger request with HTTP `413` and the error `request_too_large`. The Messages endpoints return it as the error type. The Chat Completions and Responses endpoints return it as the error code. The limit applies with auto compaction on or off, because it counts the body your client sends.
 
 The API never trims the message list for you. It does not remove images or change message content to fit the limit. To stay under the limit and keep subconscious cache hits, trim the history in your client. [A window of tool steps](#example-a-window-of-tool-steps) drops the oldest steps by count, and [Trim by size instead of count](#trim-by-size-instead-of-count) drops them by size.
 
@@ -263,15 +263,15 @@ Removing a whole step also removes its images in one span, even when the step ho
 
 ### Trim by size instead of count
 
-A fixed number of steps can still grow large when steps carry big screenshots. This version keeps every step until the request passes a size budget. Then it drops the oldest step, one per request, so each request still removes one continuous span. Only a request past the hard budget drops several steps at once. The budgets below stay well under the 48 MiB request limit and leave room for tool definitions and other request fields. Replace `windowed` in the example above with:
+A fixed number of steps can still grow large when steps carry big screenshots. This version keeps every step until the request passes a size budget. Then it drops the oldest step, one per request, so each request still removes one continuous span. Only a request past the hard budget drops several steps at once. The budgets below stay well under the 16 MiB request limit and leave room for tool definitions and other request fields. Replace `windowed` in the example above with:
 
 <CodeGroup>
 
 ```python Python (OpenAI)
 import json
 
-SOFT_BYTES = 24 * 1024 * 1024  # start dropping steps above this
-HARD_BYTES = 30 * 1024 * 1024  # never send more than this
+SOFT_BYTES = 8 * 1024 * 1024  # start dropping steps above this
+HARD_BYTES = 12 * 1024 * 1024  # never send more than this
 
 dropped = 0  # oldest tool steps left out so far, for this conversation
 
@@ -296,8 +296,8 @@ def windowed(history):
 ```
 
 ```typescript Node.js (OpenAI)
-const SOFT_BYTES = 24 * 1024 * 1024; // start dropping steps above this
-const HARD_BYTES = 30 * 1024 * 1024; // never send more than this
+const SOFT_BYTES = 8 * 1024 * 1024; // start dropping steps above this
+const HARD_BYTES = 12 * 1024 * 1024; // never send more than this
 
 let dropped = 0; // oldest tool steps left out so far, for this conversation
 
