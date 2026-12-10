@@ -191,7 +191,7 @@
                   },
                   "enable_auto_compaction": {
                     "type": "boolean",
-                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
+                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. Omit it to use auto compaction, the default. See [Subconscious Cache](https://docs.subconscious.dev/features/subconscious-cache)."
                   },
                   "prompt_cache_key": {
                     "type": "string",
@@ -438,7 +438,7 @@
             "name": "x-subconscious-auto-compaction",
             "in": "header",
             "required": false,
-            "description": "Turns auto compaction on or off for clients that cannot set body fields. One of `on`, `off`, `true`, `false`. The body field `enable_auto_compaction` wins over this header. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache).",
+            "description": "Turns auto compaction on or off for clients that cannot set body fields. One of `on`, `off`, `true`, `false`. The body field `enable_auto_compaction` wins over this header. See [Subconscious Cache](https://docs.subconscious.dev/features/subconscious-cache).",
             "schema": {
               "type": "string",
               "enum": [
@@ -738,7 +738,7 @@
                   },
                   "enable_auto_compaction": {
                     "type": "boolean",
-                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. Omit it to use auto compaction, the default. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache)."
+                    "description": "Subconscious extension. Set to false to turn auto compaction off and manage your own context with Subconscious Cache. Omit it to use auto compaction, the default. See [Subconscious Cache](https://docs.subconscious.dev/features/subconscious-cache)."
                   },
                   "session_id": {
                     "type": "string",
@@ -981,7 +981,7 @@
             "name": "x-subconscious-auto-compaction",
             "in": "header",
             "required": false,
-            "description": "Turns auto compaction on or off for clients that cannot set body fields. One of `on`, `off`, `true`, `false`. The body field `enable_auto_compaction` wins over this header. See [Subconscious Cache](https://subconscious.dev/features/subconscious-cache).",
+            "description": "Turns auto compaction on or off for clients that cannot set body fields. One of `on`, `off`, `true`, `false`. The body field `enable_auto_compaction` wins over this header. See [Subconscious Cache](https://docs.subconscious.dev/features/subconscious-cache).",
             "schema": {
               "type": "string",
               "enum": [
