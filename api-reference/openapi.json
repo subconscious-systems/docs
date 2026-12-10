@@ -306,7 +306,7 @@
             "description": "Unauthorized because of a missing or invalid API key"
           },
           "413": {
-            "description": "Request body over the 16 MiB limit (16,777,216 bytes). The API does not trim the request. Remove older images or tool output, or trim the history in your client as shown in [Subconscious Cache](/features/subconscious-cache). The error type is `invalid_request_error` and the error code is `request_too_large`.",
+            "description": "Request body over the 48 MiB limit (50,331,648 bytes). The API does not trim the request. Remove older images or tool output, or trim the history in your client as shown in [Subconscious Cache](/features/subconscious-cache). The error type is `invalid_request_error` and the error code is `request_too_large`.",
             "headers": {
               "x-request-id": {
                 "$ref": "#/components/headers/XRequestId"
@@ -366,7 +366,7 @@
                 },
                 "example": {
                   "error": {
-                    "message": "Request body exceeds the 16 MiB limit (16777216 bytes). Remove older images or tool output from the conversation, then retry. To keep long sessions under the limit, trim the history in your client: https://docs.subconscious.dev/features/subconscious-cache",
+                    "message": "Request body exceeds the 48 MiB limit (50331648 bytes). Remove older images or tool output from the conversation, then retry. To keep long sessions under the limit, trim the history in your client: https://docs.subconscious.dev/features/subconscious-cache",
                     "type": "invalid_request_error",
                     "param": null,
                     "code": "request_too_large",
@@ -865,7 +865,7 @@
             "description": "Unauthorized because of a missing or invalid API key"
           },
           "413": {
-            "description": "Request body over the 16 MiB limit (16,777,216 bytes). The API does not trim the request. Remove older images or tool output, or trim the history in your client as shown in [Subconscious Cache](/features/subconscious-cache). The error type is `request_too_large`.",
+            "description": "Request body over the 48 MiB limit (50,331,648 bytes). The API does not trim the request. Remove older images or tool output, or trim the history in your client as shown in [Subconscious Cache](/features/subconscious-cache). The error type is `request_too_large`.",
             "headers": {
               "x-request-id": {
                 "$ref": "#/components/headers/XRequestId"
@@ -914,7 +914,7 @@
                   "type": "error",
                   "error": {
                     "type": "request_too_large",
-                    "message": "Request body exceeds the 16 MiB limit (16777216 bytes). Remove older images or tool output from the conversation, then retry. To keep long sessions under the limit, trim the history in your client: https://docs.subconscious.dev/features/subconscious-cache"
+                    "message": "Request body exceeds the 48 MiB limit (50331648 bytes). Remove older images or tool output from the conversation, then retry. To keep long sessions under the limit, trim the history in your client: https://docs.subconscious.dev/features/subconscious-cache"
                   }
                 }
               }
@@ -1492,7 +1492,7 @@
             }
           },
           "413": {
-            "description": "Request body over the 16 MiB limit (16,777,216 bytes). The API does not trim the request. Remove older images or tool output, or trim the history in your client as shown in [Subconscious Cache](/features/subconscious-cache). The error type is `invalid_request_error` and the error code is `request_too_large`.",
+            "description": "Request body over the 48 MiB limit (50,331,648 bytes). The API does not trim the request. Remove older images or tool output, or trim the history in your client as shown in [Subconscious Cache](/features/subconscious-cache). The error type is `invalid_request_error` and the error code is `request_too_large`.",
             "headers": {
               "x-request-id": {
                 "$ref": "#/components/headers/XRequestId"
@@ -1552,7 +1552,7 @@
                 },
                 "example": {
                   "error": {
-                    "message": "Request body exceeds the 16 MiB limit (16777216 bytes). Remove older images or tool output from the conversation, then retry. To keep long sessions under the limit, trim the history in your client: https://docs.subconscious.dev/features/subconscious-cache",
+                    "message": "Request body exceeds the 48 MiB limit (50331648 bytes). Remove older images or tool output from the conversation, then retry. To keep long sessions under the limit, trim the history in your client: https://docs.subconscious.dev/features/subconscious-cache",
                     "type": "invalid_request_error",
                     "param": null,
                     "code": "request_too_large",
