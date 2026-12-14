@@ -56,6 +56,7 @@
               "features/api-keys",
               "features/management-api-keys",
               "features/session-affinity",
+              "features/request-compression",
               "features/rate-limits"
             ]
           },

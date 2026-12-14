@@ -136,7 +136,7 @@ export ANTHROPIC_CUSTOM_HEADERS="x-subconscious-auto-compaction: off"
 
 Your client sends every image in the message list again on every turn, so a long screenshot session grows with each step.
 
-The API accepts a request body of up to 48 MiB (50,331,648 bytes). It answers a larger request with HTTP `413` and the error `request_too_large`. The Messages endpoints return it as the error type. The Chat Completions and Responses endpoints return it as the error code. The limit applies with auto compaction on or off, because it counts the body your client sends.
+The API accepts a request body of up to 48 MiB (50,331,648 bytes). It answers a larger request with HTTP `413` and the error `request_too_large`. The Messages endpoints return it as the error type. The Chat Completions and Responses endpoints return it as the error code. The limit applies with auto compaction on or off, because it counts the body your client sends. For a [compressed request](/features/request-compression), it counts the decompressed body.
 
 The API never trims the message list for you. It does not remove images or change message content to fit the limit. To stay under the limit and keep subconscious cache hits, trim the history in your client. [A window of tool steps](#example-a-window-of-tool-steps) drops the oldest steps by count, and [Trim by size instead of count](#trim-by-size-instead-of-count) drops them by size.
 
