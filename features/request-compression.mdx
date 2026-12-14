@@ -1,0 +1,102 @@
+---
+title: "Compressed requests"
+description: "Send request bodies compressed with gzip or zstd"
+icon: "file-zipper"
+---
+
+Coding agents and other long-running clients send the whole conversation again on every turn, so request bodies grow to hundreds of kilobytes or more. You can compress the request body before you send it. JSON with code and tool output usually shrinks to about a quarter of its size, so each turn uploads faster.
+
+These endpoints accept a compressed request body:
+
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
+- `POST /v1/messages`
+- `POST /v1/messages/count_tokens`
+
+## Send a compressed body
+
+Compress the JSON body with gzip or zstd. Then name the compression in the `Content-Encoding` header, and keep `Content-Type: application/json`. The API decompresses the body before it reads the request, so the request behaves exactly like the same body sent uncompressed.
+
+<CodeGroup>
+
+```bash curl (gzip)
+gzip -c request.json | curl https://api.subconscious.dev/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Content-Encoding: gzip" \
+  --data-binary @-
+```
+
+```bash curl (zstd)
+zstd -c request.json | curl https://api.subconscious.dev/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Content-Encoding: zstd" \
+  --data-binary @-
+```
+
+```python Python
+import gzip
+import json
+
+import requests
+
+payload = {
+    "model": "subconscious/glm-5.3-marathon",
+    "messages": [{"role": "user", "content": "Summarize this repository."}],
+}
+
+response = requests.post(
+    "https://api.subconscious.dev/v1/chat/completions",
+    data=gzip.compress(json.dumps(payload).encode()),
+    headers={
+        "Authorization": "Bearer YOUR_API_KEY",
+        "Content-Type": "application/json",
+        "Content-Encoding": "gzip",
+    },
+)
+```
+
+```typescript TypeScript
+import { gzipSync } from "node:zlib";
+
+const payload = {
+  model: "subconscious/glm-5.3-marathon",
+  messages: [{ role: "user", content: "Summarize this repository." }],
+};
+
+const response = await fetch("https://api.subconscious.dev/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer YOUR_API_KEY",
+    "Content-Type": "application/json",
+    "Content-Encoding": "gzip",
+  },
+  body: gzipSync(JSON.stringify(payload)),
+});
+```
+
+</CodeGroup>
+
+Compression helps most on large bodies. A body under about 16 KiB already fits in the first packets of the upload, so you can send small requests uncompressed.
+
+## Rules
+
+- **Codings.** `gzip` (also spelled `x-gzip`) and `zstd`. Names are not case-sensitive. Send one compression coding per request.
+- **Uncompressed bodies.** No `Content-Encoding` header, an empty header, or `identity` means the body is not compressed.
+- **Size limit.** The 48 MiB request limit applies to the decompressed body. The compressed bytes you send must also stay under 48 MiB. A body over either limit gets the same HTTP `413` `request_too_large` as an uncompressed body. See [Long sessions with images](/features/subconscious-cache#long-sessions-with-images) for ways to stay under the limit.
+- **zstd window.** A zstd frame must use a window of 8 MiB or less, the limit for zstd in HTTP. Default settings and compression levels 1 to 19 stay within it. Levels 20 to 22 (`--ultra`) and long-distance mode (`--long`) use a larger window, and the API refuses those frames.
+- **API key.** The API checks your API key before it decompresses the body. A request without a valid key gets HTTP `401`, the same as an uncompressed request.
+- **Responses.** The API does not compress responses, including streams.
+
+## Errors
+
+| Status | When | What to do |
+|--------|------|------------|
+| `415` | `Content-Encoding` names a coding the API does not accept, such as `br` or `deflate`, or more than one compression coding. | Send the body uncompressed, or with a coding from the `Accept-Encoding` response header (`gzip, zstd`). |
+| `400` | The body does not decompress with the named coding. Examples are corrupt or truncated data, a checksum mismatch, or a zstd window over 8 MiB. | Check that you compress the bytes you send, and that the header names the same coding. |
+| `413` | The body is over 48 MiB, as sent or after decompression. | Trim the conversation in your client. |
+
+Each error uses the error format of its endpoint, with the type `invalid_request_error` for `415` and `400`.
+
+If your client gets a `415` on a compressed request, it can send the same request again uncompressed. It can then stop compressing for the rest of the session.
