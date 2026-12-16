@@ -637,6 +637,88 @@
           }
         }
       }
+    },
+    "/api/v1/usage/costs": {
+      "get": {
+        "operationId": "getDailyCosts",
+        "summary": "Get daily costs",
+        "description": "Returns daily usage costs across all API keys in your organization for up to 90 complete UTC days.\n\nCosts reflect your contracted rates, including negotiated discounts. Prepaid usage is included. Usage covered by your plan's daily allowance is excluded.\n\nCosts are calculated before credits and invoice-level discounts and exclude subscription fees and taxes. Amounts may change until the invoice is finalized.",
+        "security": [
+          { "bearerAuth": [] },
+          { "apiKeyAuth": [] }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl \"https://platform.subconscious.dev/api/v1/usage/costs?start=2026-10-01&end=2026-10-03\" \\\n  -H \"Authorization: Bearer sk-gw-...\""
+          }
+        ],
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "description": "First UTC day to include, in `YYYY-MM-DD` format.",
+            "schema": { "type": "string", "format": "date", "example": "2026-10-01" }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "description": "First UTC day to exclude, in `YYYY-MM-DD` format. To include yesterday, set `end` to today's UTC date.",
+            "schema": { "type": "string", "format": "date", "example": "2026-10-03" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per UTC day, oldest first. Days with no usage or usage fully covered by your plan return `0`.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DailyCosts" },
+                "example": {
+                  "start": "2026-10-01",
+                  "end": "2026-10-03",
+                  "timezone": "UTC",
+                  "currency": "USD",
+                  "unit": "cents",
+                  "scope": "account",
+                  "pricing": "contract_rates",
+                  "basis": "usage_before_invoice_adjustments",
+                  "days": [
+                    { "date": "2026-10-01", "costCents": "124.8" },
+                    { "date": "2026-10-02", "costCents": "0" }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid dates, unsupported parameters, or a range outside 1 to 90 complete UTC days.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "401": {
+            "description": "Missing, inactive, or non-inference API key.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "422": {
+            "description": "Billing history is unavailable for the organization or the billing currency is unsupported.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          },
+          "502": {
+            "description": "Daily costs could not be read. Retry the request.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -644,7 +726,7 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "API key in the Authorization header. Management endpoints require a management key (`sk-mgmt-...`). GET /api/v1/models and GET /api/v1/usage require an inference key (`sk-gw-...`)."
+        "description": "API key in the Authorization header. Management endpoints require a management key (`sk-mgmt-...`). GET /api/v1/models, GET /api/v1/usage, and GET /api/v1/usage/costs require an inference key (`sk-gw-...`). These endpoints reject management keys."
       },
       "apiKeyAuth": {
         "type": "apiKey",
@@ -1181,6 +1263,36 @@
         "required": ["error"],
         "properties": {
           "error": { "type": "string" }
+        }
+      },
+      "DailyCosts": {
+        "type": "object",
+        "required": ["start", "end", "timezone", "currency", "unit", "scope", "pricing", "basis", "days"],
+        "properties": {
+          "start": { "type": "string", "format": "date", "description": "First day included." },
+          "end": { "type": "string", "format": "date", "description": "First day excluded." },
+          "timezone": { "type": "string", "enum": ["UTC"] },
+          "currency": { "type": "string", "enum": ["USD"] },
+          "unit": { "type": "string", "enum": ["cents"] },
+          "scope": { "type": "string", "enum": ["account"], "description": "All keys in the organization." },
+          "pricing": { "type": "string", "enum": ["contract_rates"], "description": "Rates in effect when the usage occurred." },
+          "basis": { "type": "string", "enum": ["usage_before_invoice_adjustments"], "description": "Usage outside the daily plan allowance, before credits and separate invoice adjustments." },
+          "days": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 90,
+            "items": {
+              "type": "object",
+              "required": ["date", "costCents"],
+              "properties": {
+                "date": { "type": "string", "format": "date", "description": "UTC day of usage." },
+                "costCents": {
+                  "type": "string",
+                  "description": "Usage cost in USD cents, returned as a decimal string to preserve fractional cents."
+                }
+              }
+            }
+          }
         }
       },
       "Usage": {
