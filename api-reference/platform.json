@@ -642,7 +642,7 @@
       "get": {
         "operationId": "getDailyCosts",
         "summary": "Get daily costs",
-        "description": "Daily usage costs across all keys for the organization that owns the inference key. Request 1 to 90 complete UTC days. To include yesterday, set `end` to today's UTC date. Authenticate with an inference key (`Authorization: Bearer` or `X-API-Key`). Management keys are rejected.\n\nCosts reflect your organization's rates, including discounts built into those rates. Usage paid from your prepaid balance counts toward daily costs. Usage covered by your plan's daily allowance is excluded. A day fully covered by your plan returns `0`. Credits and separate invoice discounts do not reduce daily costs. Subscription fees and taxes are excluded. Costs can change until the invoice is finalized.",
+        "description": "Returns daily usage costs across all API keys in your organization for up to 90 complete UTC days.\n\nCosts reflect your contracted rates, including negotiated discounts. Prepaid usage is included. Usage covered by your plan's daily allowance is excluded.\n\nCosts are calculated before credits and invoice-level discounts and exclude subscription fees and taxes. Amounts may change until the invoice is finalized.",
         "security": [
           { "bearerAuth": [] },
           { "apiKeyAuth": [] }
@@ -666,13 +666,13 @@
             "name": "end",
             "in": "query",
             "required": true,
-            "description": "First UTC day to exclude, in `YYYY-MM-DD` format. Use today's date or earlier.",
+            "description": "First UTC day to exclude, in `YYYY-MM-DD` format. To include yesterday, set `end` to today's UTC date.",
             "schema": { "type": "string", "format": "date", "example": "2026-10-03" }
           }
         ],
         "responses": {
           "200": {
-            "description": "One entry per UTC day, oldest first. Days without usage have a cost of `0`.",
+            "description": "One entry per UTC day, oldest first. Days with no usage or usage fully covered by your plan return `0`.",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/DailyCosts" },
@@ -726,7 +726,7 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "API key in the Authorization header. Management endpoints require a management key (`sk-mgmt-...`). GET /api/v1/models, GET /api/v1/usage, and GET /api/v1/usage/costs require an inference key (`sk-gw-...`)."
+        "description": "API key in the Authorization header. Management endpoints require a management key (`sk-mgmt-...`). GET /api/v1/models, GET /api/v1/usage, and GET /api/v1/usage/costs require an inference key (`sk-gw-...`). These endpoints reject management keys."
       },
       "apiKeyAuth": {
         "type": "apiKey",
@@ -1288,7 +1288,7 @@
                 "date": { "type": "string", "format": "date", "description": "UTC day of usage." },
                 "costCents": {
                   "type": "string",
-                  "description": "Usage cost in USD cents. Returned as a decimal string to preserve fractional cents. Sum the values before rounding and divide by 100 to convert to dollars."
+                  "description": "Usage cost in USD cents, returned as a decimal string to preserve fractional cents."
                 }
               }
             }
