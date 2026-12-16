@@ -642,7 +642,7 @@
       "get": {
         "operationId": "getDailyCosts",
         "summary": "Get daily costs",
-        "description": "Daily usage costs across all keys for the organization that owns the inference key. Request 1 to 90 complete UTC days. To include yesterday, set `end` to today's UTC date. Authenticate with an inference key (`Authorization: Bearer` or `X-API-Key`). Management keys are rejected.\n\nCosts reflect your organization's rates, including discounts built into those rates. Usage paid from your prepaid balance counts toward daily costs. Usage covered by your plan's daily allowance or the overage buffer is excluded. A day fully covered by your plan returns `0`. Credits and separate invoice discounts do not reduce daily costs. Subscription fees and taxes are excluded. Costs can change until the invoice is finalized.",
+        "description": "Daily usage costs across all keys for the organization that owns the inference key. Request 1 to 90 complete UTC days. To include yesterday, set `end` to today's UTC date. Authenticate with an inference key (`Authorization: Bearer` or `X-API-Key`). Management keys are rejected.\n\nCosts reflect your organization's rates, including discounts built into those rates. Usage paid from your prepaid balance counts toward daily costs. Usage covered by your plan's daily allowance is excluded. A day fully covered by your plan returns `0`. Credits and separate invoice discounts do not reduce daily costs. Subscription fees and taxes are excluded. Costs can change until the invoice is finalized.",
         "security": [
           { "bearerAuth": [] },
           { "apiKeyAuth": [] }
@@ -1276,7 +1276,7 @@
           "unit": { "type": "string", "enum": ["cents"] },
           "scope": { "type": "string", "enum": ["account"], "description": "All keys in the organization." },
           "pricing": { "type": "string", "enum": ["contract_rates"], "description": "Rates in effect when the usage occurred." },
-          "basis": { "type": "string", "enum": ["usage_before_invoice_adjustments"], "description": "Usage outside the daily plan allowance and overage buffer, before credits and separate invoice adjustments." },
+          "basis": { "type": "string", "enum": ["usage_before_invoice_adjustments"], "description": "Usage outside the daily plan allowance, before credits and separate invoice adjustments." },
           "days": {
             "type": "array",
             "minItems": 1,
