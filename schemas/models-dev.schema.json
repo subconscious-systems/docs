@@ -37,7 +37,7 @@
         "id": {
           "type": "string",
           "description": "The model id to send in inference requests.",
-          "examples": ["subconscious/glm-5.3-marathon"]
+          "examples": ["subconscious/deepseek-v4.1-flash-1214-marathon"]
         },
         "name": {
           "type": "string"

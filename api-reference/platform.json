@@ -370,9 +370,9 @@
                       "data": [
                         {
                           "schema_version": "2.4",
-                          "id": "subconscious/glm-5.3-marathon",
-                          "name": "Subconscious: GLM 5.3 Marathon",
-                          "description": "Flagship reasoning model on OrangeLine.",
+                          "id": "subconscious/deepseek-v4.1-flash-1214-marathon",
+                          "name": "Subconscious: DeepSeek V4.1 Flash 1214 Marathon",
+                          "description": "High-throughput model for agentic work on OrangeLine.",
                           "created": 1762060800,
                           "input_modalities": [
                             {
@@ -395,12 +395,12 @@
                                 {
                                   "type": "prompt",
                                   "unit": "token",
-                                  "cost_usd": "0.0000014"
+                                  "cost_usd": "0.0000003"
                                 },
                                 {
                                   "type": "cached_prompt",
                                   "unit": "token",
-                                  "cost_usd": "0.00000026"
+                                  "cost_usd": "0.000000006"
                                 }
                               ]
                             }
@@ -430,7 +430,7 @@
                                 {
                                   "type": "completion",
                                   "unit": "token",
-                                  "cost_usd": "0.0000044"
+                                  "cost_usd": "0.0000012"
                                 }
                               ]
                             }
@@ -444,7 +444,7 @@
                             }
                           ],
                           "openrouter": {
-                            "slug": "subconscious/glm-5.3-marathon"
+                            "slug": "subconscious/deepseek-v4.1-flash-1214-marathon"
                           }
                         }
                       ]
@@ -458,9 +458,9 @@
                         "name": "Subconscious",
                         "api": "https://api.subconscious.dev/v1",
                         "models": {
-                          "subconscious/glm-5.3-marathon": {
-                            "id": "subconscious/glm-5.3-marathon",
-                            "name": "GLM 5.3 Marathon",
+                          "subconscious/deepseek-v4.1-flash-1214-marathon": {
+                            "id": "subconscious/deepseek-v4.1-flash-1214-marathon",
+                            "name": "DeepSeek V4.1 Flash 1214 Marathon",
                             "description": "Fast general-purpose model for coding and agentic work.",
                             "reasoning": true,
                             "tool_call": true,
@@ -478,9 +478,9 @@
                               "output": 32000
                             },
                             "cost": {
-                              "input": 0.4,
-                              "output": 1.6,
-                              "cache_read": 0.1
+                              "input": 0.3,
+                              "output": 1.2,
+                              "cache_read": 0.006
                             },
                             "status": "active",
                             "metadata": {
@@ -580,7 +580,7 @@
                       "invoice": null,
                       "models": [
                         {
-                          "slug": "subconscious/glm-5.3-marathon",
+                          "slug": "subconscious/deepseek-v4.1-flash-1214-marathon",
                           "consumedToday": 44500000
                         }
                       ]
@@ -604,7 +604,7 @@
                       },
                       "models": [
                         {
-                          "slug": "subconscious/glm-5.3-marathon",
+                          "slug": "subconscious/deepseek-v4.1-flash-1214-marathon",
                           "consumedToday": 44500000
                         }
                       ]
@@ -782,12 +782,12 @@
           "id": {
             "type": "string",
             "description": "The model id to send in inference requests.",
-            "example": "subconscious/glm-5.3-marathon"
+            "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
           },
           "name": {
             "type": "string",
             "description": "Display name, prefixed with the provider.",
-            "example": "Subconscious: GLM 5.3 Marathon"
+            "example": "Subconscious: DeepSeek V4.1 Flash 1214 Marathon"
           },
           "description": {
             "type": "string"
@@ -888,9 +888,9 @@
         },
         "example": {
           "schema_version": "2.4",
-          "id": "subconscious/glm-5.3-marathon",
-          "name": "Subconscious: GLM 5.3 Marathon",
-          "description": "Flagship reasoning model on OrangeLine.",
+          "id": "subconscious/deepseek-v4.1-flash-1214-marathon",
+          "name": "Subconscious: DeepSeek V4.1 Flash 1214 Marathon",
+          "description": "High-throughput model for agentic work on OrangeLine.",
           "created": 1762060800,
           "input_modalities": [
             {
@@ -913,12 +913,12 @@
                 {
                   "type": "prompt",
                   "unit": "token",
-                  "cost_usd": "0.0000014"
+                  "cost_usd": "0.0000003"
                 },
                 {
                   "type": "cached_prompt",
                   "unit": "token",
-                  "cost_usd": "0.00000026"
+                  "cost_usd": "0.000000006"
                 }
               ]
             }
@@ -948,13 +948,13 @@
                 {
                   "type": "completion",
                   "unit": "token",
-                  "cost_usd": "0.0000044"
+                  "cost_usd": "0.0000012"
                 }
               ]
             }
           ],
           "openrouter": {
-            "slug": "subconscious/glm-5.3-marathon"
+            "slug": "subconscious/deepseek-v4.1-flash-1214-marathon"
           },
           "capacity": [
             {
@@ -1083,7 +1083,7 @@
             "type": "string",
             "pattern": "^\\d+(\\.\\d+)?$",
             "description": "Non-negative decimal number string in USD per unit.",
-            "example": "0.0000014"
+            "example": "0.0000003"
           }
         }
       },
@@ -1341,7 +1341,7 @@
               "type": "object",
               "required": ["slug", "consumedToday"],
               "properties": {
-                "slug": { "type": "string", "example": "subconscious/glm-5.3-marathon" },
+                "slug": { "type": "string", "example": "subconscious/deepseek-v4.1-flash-1214-marathon" },
                 "consumedToday": {
                   "type": "integer",
                   "description": "Tokens consumed by this model since UTC midnight."

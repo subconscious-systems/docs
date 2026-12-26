@@ -10,7 +10,7 @@ The two variants differ in context window, in how input is billed, and in list p
 
 | | Base | Marathon |
 |---|---|---|
-| Example model ID | `subconscious/glm-5.3` | `subconscious/glm-5.3-marathon` |
+| Example model ID | `subconscious/deepseek-v4.1-flash-1214` | `subconscious/deepseek-v4.1-flash-1214-marathon` |
 | Context window | 1M tokens | 5M+ tokens |
 | Long sessions | Compact your context before it reaches 1M tokens | No compaction needed |
 | Billing | Every token you send | Only the tokens left after compression |
@@ -43,6 +43,7 @@ Choose Base when:
 
 | Model | Base | Marathon |
 |---|---|---|
+| DeepSeek V4.1 Flash 1214 | `subconscious/deepseek-v4.1-flash-1214` | `subconscious/deepseek-v4.1-flash-1214-marathon` |
 | DeepSeek V4.1 Flash 1017 | `subconscious/deepseek-v4.1-flash-1017` | `subconscious/deepseek-v4.1-flash-marathon` |
 | Inkling 2 Small | `subconscious/inkling-2-small` | `subconscious/inkling-2-small-marathon` |
 | GLM-5.3 | `subconscious/glm-5.3` | `subconscious/glm-5.3-marathon` |
@@ -77,8 +78,8 @@ On a long session, cached input plus input can be much smaller than the prompt y
 
 A session sends a 120,000-token prompt. Earlier requests in the session already covered 100,000 of those tokens. The model generates 2,000 tokens.
 
-- **GLM-5.3** reports `prompt_tokens: 120000` and `cached_tokens: 100000`. You pay for 20,000 input tokens, 100,000 cached input tokens, and 2,000 output tokens.
-- **GLM-5.3 Marathon** reports the tokens left after compression. For example, if compression removes 40,000 tokens, it can report `prompt_tokens: 80000`. You pay only for those 80,000 tokens, split into input and cached input, plus 2,000 output tokens.
+- **DeepSeek V4.1 Flash 1214** reports `prompt_tokens: 120000` and `cached_tokens: 100000`. You pay for 20,000 input tokens, 100,000 cached input tokens, and 2,000 output tokens.
+- **DeepSeek V4.1 Flash 1214 Marathon** reports the tokens left after compression. For example, if compression removes 40,000 tokens, it can report `prompt_tokens: 80000`. You pay only for those 80,000 tokens, split into input and cached input, plus 2,000 output tokens.
 
 The Marathon numbers in this example are for illustration. The amount of compression depends on your session.
 

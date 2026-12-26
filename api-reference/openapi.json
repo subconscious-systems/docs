@@ -25,17 +25,17 @@
           {
             "lang": "python",
             "label": "Python (OpenAI SDK)",
-            "source": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-api-key\",\n    base_url=\"https://api.subconscious.dev/v1\",\n)\n\nresponse = client.chat.completions.create(\n    model=\"subconscious/glm-5.3-marathon\",\n    messages=[{\"role\": \"user\", \"content\": \"What is the capital of France?\"}],\n)\n\nprint(response.choices[0].message.content)"
+            "source": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-api-key\",\n    base_url=\"https://api.subconscious.dev/v1\",\n)\n\nresponse = client.chat.completions.create(\n    model=\"subconscious/deepseek-v4.1-flash-1214-marathon\",\n    messages=[{\"role\": \"user\", \"content\": \"What is the capital of France?\"}],\n)\n\nprint(response.choices[0].message.content)"
           },
           {
             "lang": "javascript",
             "label": "Node.js (OpenAI SDK)",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: \"your-api-key\",\n  baseURL: \"https://api.subconscious.dev/v1\",\n});\n\nconst response = await client.chat.completions.create({\n  model: \"subconscious/glm-5.3-marathon\",\n  messages: [{ role: \"user\", content: \"What is the capital of France?\" }],\n});\n\nconsole.log(response.choices[0].message.content);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: \"your-api-key\",\n  baseURL: \"https://api.subconscious.dev/v1\",\n});\n\nconst response = await client.chat.completions.create({\n  model: \"subconscious/deepseek-v4.1-flash-1214-marathon\",\n  messages: [{ role: \"user\", content: \"What is the capital of France?\" }],\n});\n\nconsole.log(response.choices[0].message.content);"
           },
           {
             "lang": "bash",
             "label": "cURL",
-            "source": "curl https://api.subconscious.dev/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"subconscious/glm-5.3-marathon\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"What is the capital of France?\"}]\n  }'"
+            "source": "curl https://api.subconscious.dev/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"subconscious/deepseek-v4.1-flash-1214-marathon\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"What is the capital of France?\"}]\n  }'"
           }
         ],
         "requestBody": {
@@ -53,9 +53,9 @@
                     "type": "string",
                     "description": "The model to use for completion.",
                     "enum": [
-                      "subconscious/glm-5.3-marathon"
+                      "subconscious/deepseek-v4.1-flash-1214-marathon"
                     ],
-                    "example": "subconscious/glm-5.3-marathon"
+                    "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                   },
                   "messages": {
                     "type": "array",
@@ -241,7 +241,7 @@
                     "model": {
                       "type": "string",
                       "description": "The model used for the completion.",
-                      "example": "subconscious/glm-5.3-marathon"
+                      "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                     },
                     "choices": {
                       "type": "array",
@@ -469,17 +469,17 @@
           {
             "lang": "python",
             "label": "Python (Anthropic SDK)",
-            "source": "from anthropic import Anthropic\n\nclient = Anthropic(\n    auth_token=\"your-api-key\",\n    base_url=\"https://api.subconscious.dev\",\n)\n\nmessage = client.messages.create(\n    model=\"subconscious/glm-5.3-marathon\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"What is the capital of France?\"}],\n)\n\nprint(message.content[0].text)"
+            "source": "from anthropic import Anthropic\n\nclient = Anthropic(\n    auth_token=\"your-api-key\",\n    base_url=\"https://api.subconscious.dev\",\n)\n\nmessage = client.messages.create(\n    model=\"subconscious/deepseek-v4.1-flash-1214-marathon\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"What is the capital of France?\"}],\n)\n\nprint(message.content[0].text)"
           },
           {
             "lang": "javascript",
             "label": "Node.js (Anthropic SDK)",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic({\n  authToken: \"your-api-key\",\n  baseURL: \"https://api.subconscious.dev\",\n});\n\nconst message = await client.messages.create({\n  model: \"subconscious/glm-5.3-marathon\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: \"What is the capital of France?\" }],\n});\n\nconsole.log(message.content[0].text);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic({\n  authToken: \"your-api-key\",\n  baseURL: \"https://api.subconscious.dev\",\n});\n\nconst message = await client.messages.create({\n  model: \"subconscious/deepseek-v4.1-flash-1214-marathon\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: \"What is the capital of France?\" }],\n});\n\nconsole.log(message.content[0].text);"
           },
           {
             "lang": "bash",
             "label": "cURL",
-            "source": "curl https://api.subconscious.dev/v1/messages \\\n  -H \"x-api-key: YOUR_API_KEY\" \\\n  -H \"anthropic-version: 2023-06-01\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\n    \"model\": \"subconscious/glm-5.3-marathon\",\n    \"max_tokens\": 1024,\n    \"messages\": [{\"role\": \"user\", \"content\": \"What is the capital of France?\"}]\n  }'"
+            "source": "curl https://api.subconscious.dev/v1/messages \\\n  -H \"x-api-key: YOUR_API_KEY\" \\\n  -H \"anthropic-version: 2023-06-01\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\n    \"model\": \"subconscious/deepseek-v4.1-flash-1214-marathon\",\n    \"max_tokens\": 1024,\n    \"messages\": [{\"role\": \"user\", \"content\": \"What is the capital of France?\"}]\n  }'"
           }
         ],
         "requestBody": {
@@ -498,9 +498,9 @@
                     "type": "string",
                     "description": "The model to use for completion.",
                     "enum": [
-                      "subconscious/glm-5.3-marathon"
+                      "subconscious/deepseek-v4.1-flash-1214-marathon"
                     ],
-                    "example": "subconscious/glm-5.3-marathon"
+                    "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                   },
                   "messages": {
                     "type": "array",
@@ -818,7 +818,7 @@
                     },
                     "model": {
                       "type": "string",
-                      "example": "subconscious/glm-5.3-marathon"
+                      "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                     },
                     "stop_reason": {
                       "type": "string",
@@ -1030,11 +1030,11 @@
                   "data": [
                     {
                       "schema_version": "1",
-                      "id": "subconscious/glm-5.3-marathon",
+                      "id": "subconscious/deepseek-v4.1-flash-1214-marathon",
                       "object": "model",
                       "created": 1762060800,
                       "owned_by": "subconscious",
-                      "name": "GLM 5.3 Marathon",
+                      "name": "DeepSeek V4.1 Flash 1214 Marathon",
                       "lifecycle": {
                         "status": "active"
                       },
@@ -1070,7 +1070,7 @@
                         "anthropic_messages": true
                       },
                       "deployment": {
-                        "tokenizer": "glm",
+                        "tokenizer": "deepseek",
                         "ready": true
                       },
                       "rate_limits": {
@@ -1103,7 +1103,7 @@
                           "id": {
                             "type": "string",
                             "description": "The model id to send in inference requests.",
-                            "example": "subconscious/glm-5.3-marathon"
+                            "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                           },
                           "object": {
                             "type": "string",
@@ -1120,7 +1120,7 @@
                           },
                           "name": {
                             "type": "string",
-                            "example": "GLM 5.3 Marathon"
+                            "example": "DeepSeek V4.1 Flash 1214 Marathon"
                           },
                           "lifecycle": {
                             "type": "object",
@@ -1141,7 +1141,7 @@
                               "replacement": {
                                 "type": "string",
                                 "description": "Model id to migrate to.",
-                                "example": "subconscious/glm-5.3-marathon"
+                                "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                               }
                             }
                           },
@@ -1346,9 +1346,9 @@
                     "type": "string",
                     "description": "The model to use.",
                     "enum": [
-                      "subconscious/glm-5.3-marathon"
+                      "subconscious/deepseek-v4.1-flash-1214-marathon"
                     ],
-                    "example": "subconscious/glm-5.3-marathon"
+                    "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                   },
                   "input": {
                     "description": "The input to the model. A string, or an array of input items in the OpenAI Responses format, such as messages, function calls, and function call outputs.",
@@ -1473,7 +1473,7 @@
                     "model": {
                       "type": "string",
                       "description": "The model used for the response.",
-                      "example": "subconscious/glm-5.3-marathon"
+                      "example": "subconscious/deepseek-v4.1-flash-1214-marathon"
                     },
                     "output": {
                       "type": "array",
@@ -1602,12 +1602,12 @@
           {
             "lang": "python",
             "label": "Python (OpenAI SDK)",
-            "source": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-api-key\",\n    base_url=\"https://api.subconscious.dev/v1\",\n)\n\nresponse = client.responses.create(\n    model=\"subconscious/glm-5.3-marathon\",\n    input=\"What is the capital of France?\",\n)\n\nprint(response.output_text)"
+            "source": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-api-key\",\n    base_url=\"https://api.subconscious.dev/v1\",\n)\n\nresponse = client.responses.create(\n    model=\"subconscious/deepseek-v4.1-flash-1214-marathon\",\n    input=\"What is the capital of France?\",\n)\n\nprint(response.output_text)"
           },
           {
             "lang": "bash",
             "label": "cURL",
-            "source": "curl https://api.subconscious.dev/v1/responses \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"subconscious/glm-5.3-marathon\",\n    \"input\": \"What is the capital of France?\"\n  }'"
+            "source": "curl https://api.subconscious.dev/v1/responses \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"subconscious/deepseek-v4.1-flash-1214-marathon\",\n    \"input\": \"What is the capital of France?\"\n  }'"
           }
         ]
       }

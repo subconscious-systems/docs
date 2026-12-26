@@ -24,7 +24,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="subconscious/glm-5.3-marathon", # Step 3: set the model. You're all set!
+    model="subconscious/deepseek-v4.1-flash-1214-marathon", # Step 3: set the model. You're all set!
     messages=[{"role": "user", "content": "What is the capital of France?"}],
 )
 
@@ -40,7 +40,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "subconscious/glm-5.3-marathon",
+  model: "subconscious/deepseek-v4.1-flash-1214-marathon",
   messages: [{ role: "user", content: "What is the capital of France?" }],
 });
 
@@ -56,7 +56,7 @@ client = Anthropic(
 )
 
 message = client.messages.create(
-    model="subconscious/glm-5.3-marathon",
+    model="subconscious/deepseek-v4.1-flash-1214-marathon",
     max_tokens=1024,
     messages=[{"role": "user", "content": "What is the capital of France?"}],
 )
@@ -73,7 +73,7 @@ const client = new Anthropic({
 });
 
 const message = await client.messages.create({
-  model: "subconscious/glm-5.3-marathon",
+  model: "subconscious/deepseek-v4.1-flash-1214-marathon",
   max_tokens: 1024,
   messages: [{ role: "user", content: "What is the capital of France?" }],
 });
@@ -86,7 +86,7 @@ curl https://api.subconscious.dev/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "subconscious/glm-5.3-marathon",
+    "model": "subconscious/deepseek-v4.1-flash-1214-marathon",
     "messages": [{"role": "user", "content": "What is the capital of France?"}]
   }'
 ```
@@ -97,7 +97,7 @@ curl https://api.subconscious.dev/v1/messages \
   -H "anthropic-version: 2023-06-01" \
   -H "content-type: application/json" \
   -d '{
-    "model": "subconscious/glm-5.3-marathon",
+    "model": "subconscious/deepseek-v4.1-flash-1214-marathon",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "What is the capital of France?"}]
   }'
@@ -126,6 +126,7 @@ Powerful open-weight models, each served in two variants: **Base**, with a 1M to
 
 | Model | Base | Marathon |
 |---|---|---|
+| DeepSeek V4.1 Flash 1214 | `subconscious/deepseek-v4.1-flash-1214` | `subconscious/deepseek-v4.1-flash-1214-marathon` |
 | DeepSeek V4.1 Flash 1017 | `subconscious/deepseek-v4.1-flash-1017` | `subconscious/deepseek-v4.1-flash-marathon` |
 | Inkling 2 Small | `subconscious/inkling-2-small` | `subconscious/inkling-2-small-marathon` |
 | GLM-5.3 | `subconscious/glm-5.3` | `subconscious/glm-5.3-marathon` |
@@ -139,7 +140,7 @@ See [Models](/models/overview) for capabilities and per-token rates, and [Base v
     Make your first API call in under 5 minutes
   </Card>
   <Card title="Models" icon="microchip" href="/models/overview">
-    DeepSeek V4.1 Flash 1017, Inkling 2 Small, and GLM-5.3
+    DeepSeek V4.1 Flash 1214 and 1017, Inkling 2 Small, and GLM-5.3
   </Card>
   <Card title="Base vs. Marathon" icon="person-running" href="/models/base-vs-marathon">
     Choose the right variant for your agent

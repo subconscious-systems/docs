@@ -35,7 +35,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="subconscious/glm-5.3-marathon",
+    model="subconscious/deepseek-v4.1-flash-1214-marathon",
     messages=[{"role": "user", "content": "What is 127 * 849 + 3621?"}],
     extra_body={"enable_auto_compaction": False},
 )
@@ -52,7 +52,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "subconscious/glm-5.3-marathon",
+  model: "subconscious/deepseek-v4.1-flash-1214-marathon",
   messages: [{ role: "user", content: "What is 127 * 849 + 3621?" }],
   // @ts-expect-error Subconscious extension
   enable_auto_compaction: false,
@@ -70,7 +70,7 @@ client = Anthropic(
 )
 
 message = client.messages.create(
-    model="subconscious/glm-5.3-marathon",
+    model="subconscious/deepseek-v4.1-flash-1214-marathon",
     max_tokens=1024,
     messages=[{"role": "user", "content": "What is 127 * 849 + 3621?"}],
     extra_body={"enable_auto_compaction": False},
@@ -88,7 +88,7 @@ const client = new Anthropic({
 });
 
 const message = await client.messages.create({
-  model: "subconscious/glm-5.3-marathon",
+  model: "subconscious/deepseek-v4.1-flash-1214-marathon",
   max_tokens: 1024,
   messages: [{ role: "user", content: "What is 127 * 849 + 3621?" }],
   // @ts-expect-error Subconscious extension
@@ -103,7 +103,7 @@ curl https://api.subconscious.dev/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "subconscious/glm-5.3-marathon",
+    "model": "subconscious/deepseek-v4.1-flash-1214-marathon",
     "messages": [{"role": "user", "content": "What is 127 * 849 + 3621?"}],
     "enable_auto_compaction": false
   }'
@@ -115,7 +115,7 @@ curl https://api.subconscious.dev/v1/messages \
   -H "anthropic-version: 2023-06-01" \
   -H "content-type: application/json" \
   -d '{
-    "model": "subconscious/glm-5.3-marathon",
+    "model": "subconscious/deepseek-v4.1-flash-1214-marathon",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "What is 127 * 849 + 3621?"}],
     "enable_auto_compaction": false
@@ -183,7 +183,7 @@ def windowed(history):
 history = [{"role": "user", "content": "Fix the failing test in src/app.py."}]
 while True:
     response = client.chat.completions.create(
-        model="subconscious/glm-5.3-marathon",
+        model="subconscious/deepseek-v4.1-flash-1214-marathon",
         messages=windowed(history),
         tools=tools,
         extra_body={"enable_auto_compaction": False},
@@ -240,7 +240,7 @@ const history: ChatCompletionMessageParam[] = [
 ];
 while (true) {
   const response = await client.chat.completions.create({
-    model: "subconscious/glm-5.3-marathon",
+    model: "subconscious/deepseek-v4.1-flash-1214-marathon",
     messages: windowed(history),
     tools,
     // @ts-expect-error Subconscious extension

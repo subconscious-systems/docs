@@ -42,7 +42,7 @@ import json
 import requests
 
 payload = {
-    "model": "subconscious/glm-5.3-marathon",
+    "model": "subconscious/deepseek-v4.1-flash-1214-marathon",
     "messages": [{"role": "user", "content": "Summarize this repository."}],
 }
 
@@ -61,7 +61,7 @@ response = requests.post(
 import { gzipSync } from "node:zlib";
 
 const payload = {
-  model: "subconscious/glm-5.3-marathon",
+  model: "subconscious/deepseek-v4.1-flash-1214-marathon",
   messages: [{ role: "user", content: "Summarize this repository." }],
 };
 

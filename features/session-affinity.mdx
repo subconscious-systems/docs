@@ -68,7 +68,7 @@ client = OpenAI(
 session_id = "7f2c9e1a-4b8d-4f7a-9c3d-2e5b8a1f6d90"
 
 response = client.chat.completions.create(
-    model="subconscious/glm-5.3-marathon",
+    model="subconscious/deepseek-v4.1-flash-1214-marathon",
     messages=[{"role": "user", "content": "Refactor this function."}],
     extra_headers={"x-langchain-session-id": session_id},
 )
@@ -86,7 +86,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "subconscious/glm-5.3-marathon",
+  model: "subconscious/deepseek-v4.1-flash-1214-marathon",
   messages: [{ role: "user", content: "Refactor this function." }],
 });
 ```
