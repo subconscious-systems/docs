@@ -403,6 +403,31 @@
                                   "cost_usd": "0.000000006"
                                 }
                               ]
+                            },
+                            {
+                              "type": "image",
+                              "supported_inputs": {
+                                "sources": {
+                                  "type": "enum",
+                                  "values": [
+                                    "url",
+                                    "base64"
+                                  ]
+                                },
+                                "formats": {
+                                  "type": "enum",
+                                  "values": [
+                                    "image/png",
+                                    "image/jpeg",
+                                    "image/webp",
+                                    "image/gif"
+                                  ]
+                                },
+                                "max_content_size_bytes": {
+                                  "value": 20971520,
+                                  "unit": "byte"
+                                }
+                              }
                             }
                           ],
                           "output_modalities": [
@@ -467,7 +492,8 @@
                             "temperature": true,
                             "modalities": {
                               "input": [
-                                "text"
+                                "text",
+                                "image"
                               ],
                               "output": [
                                 "text"
@@ -921,6 +947,31 @@
                   "cost_usd": "0.000000006"
                 }
               ]
+            },
+            {
+              "type": "image",
+              "supported_inputs": {
+                "sources": {
+                  "type": "enum",
+                  "values": [
+                    "url",
+                    "base64"
+                  ]
+                },
+                "formats": {
+                  "type": "enum",
+                  "values": [
+                    "image/png",
+                    "image/jpeg",
+                    "image/webp",
+                    "image/gif"
+                  ]
+                },
+                "max_content_size_bytes": {
+                  "value": 20971520,
+                  "unit": "byte"
+                }
+              }
             }
           ],
           "output_modalities": [
