@@ -8,8 +8,8 @@ Subconscious serves three open-weight models on our serverless API: **DeepSeek V
 
 | Model | Variant | Model ID | Context | Input |
 |---|---|---|---|---|
-| **DeepSeek V4.1 Flash 1214** | Base | `subconscious/deepseek-v4.1-flash-1214` | 1M | Text |
-| | Marathon | `subconscious/deepseek-v4.1-flash-1214-marathon` | 5M+ | Text |
+| **DeepSeek V4.1 Flash 1214** | Base | `subconscious/deepseek-v4.1-flash-1214` | 1M | Text, image |
+| | Marathon | `subconscious/deepseek-v4.1-flash-1214-marathon` | 5M+ | Text, image |
 | **DeepSeek V4.1 Flash 1017** | Base | `subconscious/deepseek-v4.1-flash-1017` | 1M | Text, image |
 | | Marathon | `subconscious/deepseek-v4.1-flash-marathon` | 5M+ | Text, image |
 | **Inkling 2 Small** | Base | `subconscious/inkling-2-small` | 1M | Text, image |
@@ -38,10 +38,10 @@ See [Pricing](https://www.subconscious.dev/pricing) for current rates, volume di
 
 ## DeepSeek V4.1 Flash 1214
 
-Built for high-throughput agentic work. DeepSeek V4.1 Flash 1214 Marathon is the default model for new accounts and the one our examples use.
+Multimodal, and built for high-throughput agentic work. DeepSeek V4.1 Flash 1214 Marathon is the default model for new accounts and the one our examples use.
 
-- **Base** (`subconscious/deepseek-v4.1-flash-1214`): a drop-in for existing agents
-- **Marathon** (`subconscious/deepseek-v4.1-flash-1214-marathon`): for the longest runs
+- **Base** (`subconscious/deepseek-v4.1-flash-1214`): multimodal, a drop-in for existing agents
+- **Marathon** (`subconscious/deepseek-v4.1-flash-1214-marathon`): multimodal for the longest runs
 
 ## DeepSeek V4.1 Flash 1017
 
@@ -51,6 +51,10 @@ Multimodal, and built for high-throughput agentic work.
 - **Marathon** (`subconscious/deepseek-v4.1-flash-marathon`): multimodal for the longest runs
 
 ## Inkling 2 Small
+
+<Warning>
+Inkling 2 Small and Inkling 2 Small Marathon retire on January 1, 2027 at 10am ET. Requests to either model will be re-routed to DeepSeek V4.1 Flash 1214 until the end of January. Update your model ID before then.
+</Warning>
 
 A 594B-parameter open model from [Thinking Machines](https://thinkingmachines.ai/news/inkling-2-small/), trained in the US. It's strong at agentic coding, vision, knowledge work, and reasoning.
 
